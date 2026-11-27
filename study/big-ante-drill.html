@@ -522,10 +522,10 @@ HANDS.forEach((h) => {
 });
 
 const FAM_LABEL = {
-  first: 'First in', rfi: 'vs RFI', rfic: 'vs RFI + Call', vs3b: 'vs 3-bet', limp: 'Limp vs ISO',
+  first: 'First in', rfi: 'vs RFI', rfic: 'vs RFI + Call', iso: 'vs Limp', vs3b: 'vs 3-bet', limp: 'Limp vs ISO',
   hurfi: 'vs Open', huvs3b: 'vs 3-bet', huvs4b: 'vs 4-bet', huvsjam: 'vs Jam',
 };
-const FAM_ORDER = ['first','rfi','rfic','limp','vs3b','hurfi','huvs3b','huvs4b','huvsjam'];
+const FAM_ORDER = ['first','rfi','rfic','iso','limp','vs3b','hurfi','huvs3b','huvs4b','huvsjam'];
 const HERO_ORDER = ['BB','SB','BTN','CO','HJ','UTG'];
 const POS_ORDER = ['UTG','EP','HJ','CO','BTN','SB','BB'];
 
@@ -536,6 +536,8 @@ const POS_ORDER = ['UTG','EP','HJ','CO','BTN','SB','BB'];
 const ACT_SET = {
   rfi:     [['fold','Fold'], ['call','Call'], ['raise','3-bet']],
   rfic:    [['fold','Fold'], ['call','Call'], ['raise','3-bet']],
+  // The big blind over a small blind limp: nothing to fold to, so check or raise.
+  iso:     [['call','Check'], ['raise','Raise']],
   vs3b:    [['fold','Fold'], ['call','Call'], ['jam','Jam']],
   limp:    [['fold','Fold'], ['call','Call'], ['raise','3-bet']],
   hurfi:   [['fold','Fold'], ['call','Call'], ['raise','3-bet']],
@@ -601,6 +603,9 @@ function scenario(q) {
     // Three handed: the button opens and the small blind flats in front of us.
     wager[vsSeat] = face;
     wager.SB = face;
+  } else if (fam === 'iso') {
+    wager[vsSeat] = BB_POST;                   // the small blind completes
+    verb = 'limps';
   } else if (fam === 'vs3b') {
     wager[heroSeat] = 5;                       // every vs-3-bet sim opens 5x
     wager[vsSeat] = face;
@@ -636,6 +641,7 @@ function scenario(q) {
     seats, pot, toCall, heroSeat, vsSeat, heroWager: wager[heroSeat],
     line: fam === 'first' ? 'Folded to us'
       : fam === 'huvsjam' ? `${q.sp.vs} jams`
+      : fam === 'iso' ? `${q.sp.vs} limps`
       : `${q.sp.vs} ${verb} ${bb(wager[vsSeat])}bb` + (fam === 'rfic' ? ' · SB calls' : ''),
     heroAction,
   };
@@ -1007,7 +1013,8 @@ function nextHand(forced) {
     b.type = 'button';
     b.className = 'act ' + a.id;
     const sub = a.id === 'fold' ? '&nbsp;'
-      : a.id === 'call' ? (sc.toCall >= startOf(q) - ANTE - sc.heroWager ? 'all in' : `${bb(sc.toCall)}bb`)
+      : a.id === 'call' ? (sc.toCall <= 0 ? '&nbsp;'           // a check costs nothing
+        : sc.toCall >= startOf(q) - ANTE - sc.heroWager ? 'all in' : `${bb(sc.toCall)}bb`)
       : a.id === 'jam' ? `${bb(startOf(q) - ANTE)}bb`
       : `${bb(q.z.ours)}bb`;
     b.innerHTML = `${a.name}<small>${sub}</small>`;
@@ -1296,13 +1303,15 @@ function openRange() {
     if (c.j > 0) hasJam = true;
   });
 
+  const iso = q.sp.fam === 'iso';
   const keys = q.sp.fam === 'first'
     ? [w.call ? ['--call', 'Limp'] : ['--raise', 'Open']]
-    : [['--raise', q.sp.fam === 'vs3b' ? 'Raise' : '3-bet']];
+    : [['--raise', q.sp.fam === 'vs3b' || iso ? 'Raise' : '3-bet']];
   if (hasJam) keys.push(['--jam', 'Jam']);
-  if (q.sp.fam !== 'first') keys.push(['--call', 'Call']);
-  keys.push(['--fold', 'Fold']);
-  if (q.sp.fam !== 'first') keys.push(['--sunk', 'Not in our range']);
+  if (q.sp.fam !== 'first') keys.push(['--call', iso ? 'Check' : 'Call']);
+  // Over a limp the big blind never folds and holds every hand.
+  if (!iso) keys.push(['--fold', 'Fold']);
+  if (q.sp.fam !== 'first' && !iso) keys.push(['--sunk', 'Not in our range']);
   $('range-legend').innerHTML = keys
     .map(([v, n]) => `<span><i style="background:var(${v})"></i>${n}</span>`).join('') +
     '<span><i style="background:#fff"></i>Our hand</span>';

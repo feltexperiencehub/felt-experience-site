@@ -322,6 +322,7 @@ const FAM_ORDER = [
   { id: 'first', label: 'First in' },
   { id: 'rfi',  label: 'vs RFI' },
   { id: 'rfic', label: 'vs RFI + Call' },
+  { id: 'iso',  label: 'vs Limp' },
   { id: 'limp', label: 'Limp vs ISO' },
   { id: 'vs3b', label: 'vs 3-bet' },
   { id: 'hurfi',   label: 'vs Open' },
@@ -339,6 +340,7 @@ const away = (sp) => (sp.vs ? Math.abs(seat(sp.hero) - seat(sp.vs)) : 0);
    raise left, so that spot has nothing to put there and the card comes off. */
 const OURS_LABEL = {
   first: 'Our open', rfi: 'Our 3-bet', rfic: 'Our 3-bet', vs3b: 'Their 3-bet', limp: 'Our 3-bet',
+  iso: 'Our raise',
   hurfi: 'Our 3-bet', huvs3b: 'Our jam', huvs4b: 'Our jam', huvsjam: null,
 };
 const GAME_LABEL = { '6max': '6', '3max': '3', hu: '2' };
@@ -358,6 +360,7 @@ const word = (sp, k) => (sp && sp.words && sp.words[k]) || k;
 function raiseName(sp) {
   const size = sp.sizes.find((z) => z.face === state.face) || sp.sizes[0];
   if (sp.fam === 'first') return `open ${size.face}`;
+  if (sp.fam === 'iso') return `raise ${size.ours}bb`;       // over the small blind's limp
   if (['rfi', 'rfic', 'limp', 'hurfi'].includes(sp.fam)) return `3-bet ${size.ours}bb`;
   if (sp.fam === 'vs3b' || sp.fam === 'huvs3b') return size.fourbet ? `4-bet ${size.fourbet}bb` : '4-bet';
   return 'raise';
@@ -493,8 +496,9 @@ function render() {
   seg('fam-seg', fams.map((f) => ({ label: f.label, v: f.id })),
     (it) => it.v === state.fam, (it) => { state.fam = it.v; render(); });
 
-  // First in there is no raiser to pick.
+  // First in there is no raiser to pick. Over a limp the player we face is the limper.
   $('vs-grp').style.display = sp.vs ? '' : 'none';
+  $('l3').textContent = sp.fam === 'iso' ? 'Limper' : 'Raiser';
   seg('vs-seg', opts.map((o) => ({ label: o.vs, v: o.vs })),
     (it) => it.v === state.vs, (it) => { state.vs = it.v; render(); });
 
@@ -511,7 +515,8 @@ function render() {
     b.classList.toggle('oor', !!c.oor);
     b.setAttribute('aria-label', c.oor
       ? `${c.h.code}: ${oorText(sp.fam).toLowerCase()}`
-      : `${c.h.code}: ${c.r + c.j}% ${c.j > c.r ? 'jam' : raiseName(sp)}, ${c.c}% ${word(sp, 'call')}, ${c.f}% fold`);
+      : `${c.h.code}: ${c.r + c.j}% ${c.j > c.r ? 'jam' : raiseName(sp)}, ${c.c}% ${word(sp, 'call')}`
+        + (sp.fam === 'iso' ? '' : `, ${c.f}% fold`));
     b.onmouseenter = () => detail(c);
     b.onfocus = () => detail(c);
     b.onblur = clearDetail;

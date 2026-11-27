@@ -388,6 +388,13 @@ function decisions(hand, hero, three) {
         out.push({ act, fam: 'rfic', vs: nonFold[0].player, face: nonFold[0].to / hand.bb, unit: 'x' });
         continue;
       }
+      /* Folded to the small blind, who completes: the big blind raises or
+         checks. Whether it really was the two blinds is settled by the caller,
+         which knows the seats. */
+      if (nonFold.length === 1 && nonFold[0].kind === 'call') {
+        out.push({ act, fam: 'iso', vs: nonFold[0].player, face: null });
+        continue;
+      }
       const raises = nonFold.filter(isRaise).length;
       out.push({ act, skip: raises > 1 ? 'a 3-bet was already in, multiway or a 4-bet'
         : raises === 1 ? 'someone had already called the open, multiway'
@@ -417,10 +424,14 @@ function decisions(hand, hero, three) {
   return out;
 }
 
-const CATEGORY = (a) => (a.kind === 'fold' ? 'fold' : a.kind === 'call' ? 'call' : isRaise(a) ? 'raise' : null);
+/* A check only comes up in the big blind over a limp, where the chart keeps it
+   in the call slot. */
+const CATEGORY = (a) => (a.kind === 'fold' ? 'fold' : a.kind === 'call' || a.kind === 'check' ? 'call'
+  : isRaise(a) ? 'raise' : null);
 const DID = { fold: 'Folded', call: 'Called', raise: 'Raised' };
 /* First in, a call is a limp and a raise an open. */
-const did = (f) => (f.spot.fam === 'first' && f.cat === 'call' ? 'Limped'
+const did = (f) => (f.spot.fam === 'iso' && f.cat === 'call' ? 'Checked'
+  : f.spot.fam === 'first' && f.cat === 'call' ? 'Limped'
   : f.spot.fam === 'first' && f.cat === 'raise' ? 'Opened' : DID[f.cat]);
 
 const freshResult = () => ({ hands: 0, dups: 0, dec: 0, cov: 0, flags: [], skips: {}, errs: {} });
@@ -473,6 +484,10 @@ function analyzeInto(res, text, seen) {
     decisions(hand, hero, game === '3max').forEach((d) => {
       res.dec++;
       if (d.skip) { bump(res.skips, d.skip); return; }
+      // One limper ahead of us is only charted as the small blind limping into our big blind.
+      if (d.fam === 'iso' && !(heroPos === 'BB' && pos[d.vs] === 'SB')) {
+        bump(res.skips, 'limped pot we were not in'); return;
+      }
 
       const villain = hand.players.find((p) => p.name === d.vs);
       /* First in there is no villain yet: the depth that matters is ours
@@ -492,6 +507,9 @@ function analyzeInto(res, text, seen) {
       const stack = nearest(STACKS, eff);
       if (d.fam === 'first' && heroPos === 'SB') { bump(res.skips, 'SB first in, the SB limps every hand'); return; }
       if (d.fam === 'first' && stack !== 100) { bump(res.skips, 'first in at a depth other than 100bb, charted at 100bb only'); return; }
+      if (d.fam === 'iso' && (game !== '6max' || stack !== 100)) {
+        bump(res.skips, 'BB vs an SB limp, charted six handed at 100bb only'); return;
+      }
       if (game === '3max' && stack !== 100) { bump(res.skips, 'three handed at a depth other than 100bb, charted at 100bb only'); return; }
       const spot = findSpot(stack, d.fam, heroPos, d.fam === 'first' ? null : pos[d.vs], game);
       if (!spot) {
@@ -501,7 +519,7 @@ function analyzeInto(res, text, seen) {
       }
 
       let size = spot.sizes[0], clamped = false;
-      if (d.fam !== 'first') {
+      if (d.fam !== 'first' && d.fam !== 'iso') {
         const top = Math.max(...spot.sizes.map((z) => parseFloat(z.face)));
         if (d.face >= top + SIZE_SLACK - 1e-9) {
           bump(res.skips, `facing ${SIZE_SLACK}bb or more above the largest size charted`); return;
