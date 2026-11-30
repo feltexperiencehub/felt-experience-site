@@ -453,6 +453,19 @@ function did(f) {
 
 const freshResult = () => ({ hands: 0, dups: 0, dec: 0, cov: 0, flags: [], skips: {}, errs: {} });
 
+/* When the hand was played, as its header line states it. Every site writes
+   one (DriveHUD exports too, once converted), each in its own time zone, so it
+   is shown as written, zone and all, to match the file and the tracker.
+   PokerStars adds a second, bracketed ET time; the first is the player's own. */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function whenOf(chunk) {
+  const head = chunk.split('\n').find((l) => l.trim()) || '';
+  const m = head.match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})[ T]+(\d{1,2}):(\d{2})(?::\d{2})?(?:\s+([A-Z]{2,5})\b)?/);
+  if (!m || !MONTHS[+m[2] - 1]) return '';
+  const [, y, mo, d, h, mi, zone] = m;
+  return `${MONTHS[+mo - 1]} ${+d}, ${y}, ${+h % 12 || 12}:${mi} ${+h < 12 ? 'AM' : 'PM'}` + (zone ? ' ' + zone : '');
+}
+
 /** Adds one file's hands to a running result. A whole database is read a file
     at a time rather than joined into one string, which would stall the tab.
 
@@ -472,6 +485,7 @@ function analyzeInto(res, text, seen) {
       bump(res.errs, (e && e.message) ? e.message.split('\n')[0] : 'could not be parsed');
       return;
     }
+    hand.when = whenOf(chunk);
     if (hand.handId) {
       const key = hand.site + ':' + hand.handId;
       if (seen.has(key)) { res.dups++; return; }
@@ -633,7 +647,7 @@ function openRange(f) {
     computer. */
 async function openReplay(f) {
   $('rp-title').textContent = `${f.hc.code} · ${f.spot.title}`;
-  $('rp-sub').textContent = [f.hand.handId, `You ${did(f).toLowerCase()}`].filter(Boolean).join(' · ');
+  $('rp-sub').textContent = [f.hand.handId, f.hand.when, `You ${did(f).toLowerCase()}`].filter(Boolean).join(' · ');
   $('rp-frame').src = 'about:blank';
   $('replaybox').showModal();
   try {
@@ -680,6 +694,7 @@ function show(res) {
     tr.innerHTML =
       `<td class="h"><button type="button" class="hbtn">${f.hc.code}</button>` +
         `<div class="why">${f.hand.handId || ''}</div>` +
+        (f.hand.when ? `<div class="why">${f.hand.when}</div>` : '') +
         `<button type="button" class="rpbtn">▶ Replay</button></td>` +
       `<td>${f.spot.title}<div class="why">${dealt(f.dealt)} · ${f.spot.sub}</div></td>` +
       `<td class="hide">${f.stack}bb${f.eff === f.stack ? ''
