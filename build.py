@@ -356,10 +356,12 @@ clubs = f"""
 
 # ---------------------------------------------------------------- tools
 def tool(name, url, desc, perk=""):
-    p = f' <span class="perk">{perk}</span>' if perk else ""
-    return (f'<div class="tool"><div class="n">{name}</div>'
+    # the name and the offer are links too, styled to look like plain text
+    link = f'href="{url}" target="_blank" rel="noopener"'
+    p = f' <a class="perk" {link}>{perk}</a>' if perk else ""
+    return (f'<div class="tool"><div class="n"><a {link}>{name}</a></div>'
             f'<div class="d">{desc}{p}</div>'
-            f'<a class="go" href="{url}" target="_blank" rel="noopener">Visit &rarr;</a></div>')
+            f'<a class="go" {link}>Visit &rarr;</a></div>')
 
 tools = f"""
 <div class="wrap hero" style="padding-bottom:26px">

@@ -156,7 +156,8 @@ ul.ticks li b{color:#fff;font-weight:600}
 .tool .n{font-family:var(--head);font-size:21px;font-weight:600;color:var(--ink)}
 .tool .d{color:var(--muted);font-size:15.5px;line-height:1.55}
 .tool .go{color:var(--accent);font-weight:600;font-size:14.5px;text-decoration:none;white-space:nowrap}
-.tool .perk{color:var(--gold);font-weight:600}
+.tool .perk{color:var(--gold);font-weight:600;text-decoration:none}
+.tool .n a{color:inherit;text-decoration:none}
 
 /* ---------- quote ---------- */
 .quotes{columns:2;column-gap:18px;margin-top:22px}
