@@ -369,10 +369,10 @@ tools = f"""
      efficient. Some links give you a discount and pay me a commission.</p>
 </div>
 <div class="wrap">
-  {tool("Felt Experience Replayer", REPLAY, "My free poker hand replayer. No signup, works with hand histories from every major site.", "Free")}
   {tool("GTO Wizard", "https://gtowizard.com/p/feltexperience/", "Top-tier study tool with high-speed custom solving.", "10% off through this link")}
   {tool("Hand2Note", "https://hand2note.com?rid=71022", "Tracking, database, analysis, and HUD software.", "Code FELT for 10% off")}
   {tool("Intuitive Tables", "https://transactions.sendowl.com/stores/13446/331249", "Multi-tabling software with custom hotkeys, layouts, overlays, RNG, and timing tell data.", "Two week free trial")}
+  {tool("Felt Experience Replayer", REPLAY, "My free poker hand replayer. No signup, works with hand histories from every major site.", "Free")}
 </div>
 """
 
