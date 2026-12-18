@@ -24,7 +24,8 @@ Push to `main`. Netlify builds from the repo and publishes the root.
 
 ## Notes
 
-- Palette and type match the replayer and the coaching flyer: `#121212`, accent `#a7dca5`,
+- The homepage's "From the channel" videos are the hand-picked `VIDEOS` list in `build.py`.
+- Palette and type: charcoal `#121418` (the same as the range explorers), accent `#a7dca5`,
   League Spartan headings, Montserrat body.
 - Commits must NOT carry `Co-Authored-By` trailers — Netlify's free tier counts them as a
   second Git contributor on private repos and fails the build.

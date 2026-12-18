@@ -3,7 +3,7 @@
 import pathlib
 ROOT = pathlib.Path(__file__).parent
 
-import hashlib
+import hashlib, html
 def asset(path):
     """/assets/x.jpg?v=<hash> — long-cached but busts when the file changes."""
     f = ROOT / path.lstrip('/')
@@ -13,6 +13,7 @@ def asset(path):
 SITE  = "Felt Experience Poker"
 TG    = "https://t.me/feltexperience"
 YT    = "https://youtube.com/@feltexperiencepoker"
+YT_ALL = "https://www.youtube.com/@feltexperiencepoker/videos"
 APPLY = "https://apply.feltexperiencepoker.com"
 REPLAY= "https://replayer.feltexperiencepoker.com"
 # The hand in the homepage screenshot. Clicking the image opens it, rather
@@ -24,12 +25,15 @@ BUY5   = "https://buy.stripe.com/9B614ogyT4hm1UE89q5kk07"     # Silver, $1,600
 BUY10  = "https://buy.stripe.com/7sYdRa6YjaFKczigFW5kk08"     # Gold, $3,000
 MAIL  = "feltexperiencepoker@gmail.com"
 
-NAV = [(YT,"YouTube"),("coaching.html","Coaching"),("staking.html","Staking"),
+NAV = [("index.html#videos","Videos"),("coaching.html","Coaching"),("staking.html","Staking"),
        ("clubs.html","Clubs"),("tools.html","Tools"),(REPLAY,"Replayer")]
 
 def url_for(page):
     """coaching.html -> /coaching ; index.html -> / ; 404 keeps its filename."""
     if page.startswith('http'): return page
+    if '#' in page:
+        base, frag = page.split('#', 1)
+        return url_for(base) + '#' + frag
     if page == 'index.html': return '/'
     if page == '404.html':   return '/404.html'
     return '/' + page[:-len('.html')]
@@ -84,6 +88,23 @@ def shell(page, title, desc, body):
 
 RULE = '<div class="rule"><span>&#9824;</span><i></i></div>'
 
+# ---------------------------------------------------------------- from the channel
+# Three hand-picked videos for the homepage. To change one, swap its id (the
+# part after "v=" in the video's YouTube address) and title, then rebuild.
+VIDEOS = [
+    ("QcfDGW1-v1c", "The Bad Boy Corner"),
+    ("CxMHNC5Qiz0", "Turn Probe Masterclass"),
+    ("3KtJc9RL1Nw", "I Played Heads-Up Against My Student"),
+]
+
+def video_card(vid, title):
+    t = html.escape(title)
+    return (f'<a class="vid" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">'
+            f'<div class="thumb"><img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" width="1280" height="720" '
+            f'loading="lazy" alt="" /></div><div class="t">{t}</div></a>')
+
+VIDEO_CARDS = "\n    ".join(video_card(v, t) for v, t in VIDEOS)
+
 # ---------------------------------------------------------------- home
 home = f"""
 <div class="wrap hero">
@@ -94,6 +115,18 @@ home = f"""
   <div class="cta">
     <a class="btn p" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a>
     <a class="btn s" href="/coaching">Work with me</a>
+  </div>
+</div>
+
+<div class="wrap videos">
+  {RULE}
+  <div class="eyebrow">Free strategy</div>
+  <h2 id="videos">From the channel</h2>
+  <div class="vids">
+    {VIDEO_CARDS}
+  </div>
+  <div class="vids-after">
+    <a class="btn s" href="{YT_ALL}" target="_blank" rel="noopener">View all on YouTube</a>
   </div>
 </div>
 
@@ -116,26 +149,26 @@ home = f"""
   </div>
 </div></div>
 
-<div class="wrap doors">
-  <div class="door">
-    <div class="k">Learn</div><h3>Free strategy</h3>
-    <p>Weekly play-and-explains, solver reviews, and hand breakdowns. Start here if you don't know me yet.</p>
-    <a href="{YT}" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
-  </div>
-  <div class="door">
-    <div class="k">Work with me</div><h3>Coaching</h3>
-    <p>A monthly coaching group, or one-on-one sessions built around your game.</p>
-    <a href="/coaching">Coaching &rarr;</a>
-  </div>
-  <div class="door">
-    <div class="k">Get staked</div><h3>Staking &amp; CFP</h3>
-    <p>Apply to play fully backed, or for coaching-for-profits while you keep playing your own roll.</p>
-    <a href="/staking">Staking &rarr;</a>
-  </div>
-  <div class="door">
-    <div class="k">Play</div><h3>Club access</h3>
-    <p>Selected ClubGG and PokerBros clubs for players and agents, with rakeback arrangements.</p>
-    <a href="/clubs">Club info &rarr;</a>
+<div class="wrap pitch">
+  <div class="grp-home">
+    <div class="intro">
+      <div class="who">Work with me</div>
+      <h2>Private coaching group</h2>
+      <p>Bring the hands you're still thinking about the next morning. We'll work through them
+         together in Discord and on our monthly live call.</p>
+    </div>
+    <div class="act">
+      <div class="join">
+        <a class="btn p" href="{STRIPE}" target="_blank" rel="noopener">Join the group</a>
+        <div class="cost"><b>$149</b> / month<span>Cancel anytime</span></div>
+      </div>
+      <a class="alt" href="/coaching#one-on-one">Looking for 1-on-1 coaching?</a>
+    </div>
+    <ul class="ticks">
+      <li>Ongoing hand discussions with me and the group</li>
+      <li>Monthly live coaching and all past recordings</li>
+      <li>A personal database review when you join</li>
+    </ul>
   </div>
 </div>
 
