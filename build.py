@@ -106,7 +106,6 @@ home = f"""
      professionally since 2007, and these days I mostly play 2kNL. Every week I break down real hands
      on YouTube, including the ones I got wrong.</p>
   <div class="cta">
-    <a class="btn p" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a>
     <a class="btn s" href="/coaching">Work with me</a>
   </div>
 </div>
