@@ -25,15 +25,12 @@ BUY5   = "https://buy.stripe.com/9B614ogyT4hm1UE89q5kk07"     # Silver, $1,600
 BUY10  = "https://buy.stripe.com/7sYdRa6YjaFKczigFW5kk08"     # Gold, $3,000
 MAIL  = "feltexperiencepoker@gmail.com"
 
-NAV = [("index.html#videos","Videos"),("coaching.html","Coaching"),("staking.html","Staking"),
+NAV = [(YT_ALL,"Videos"),("coaching.html","Coaching"),("staking.html","Staking"),
        ("clubs.html","Clubs"),("tools.html","Tools"),(REPLAY,"Replayer")]
 
 def url_for(page):
     """coaching.html -> /coaching ; index.html -> / ; 404 keeps its filename."""
     if page.startswith('http'): return page
-    if '#' in page:
-        base, frag = page.split('#', 1)
-        return url_for(base) + '#' + frag
     if page == 'index.html': return '/'
     if page == '404.html':   return '/404.html'
     return '/' + page[:-len('.html')]
@@ -120,8 +117,7 @@ home = f"""
 
 <div class="wrap videos">
   {RULE}
-  <div class="eyebrow">Free strategy</div>
-  <h2 id="videos">From the channel</h2>
+  <h2>From the channel</h2>
   <div class="vids">
     {VIDEO_CARDS}
   </div>
@@ -131,9 +127,7 @@ home = f"""
 </div>
 
 <div class="band"><div class="wrap">
-  {RULE.replace('margin','margin')}
-  <div class="eyebrow">Free tool</div>
-  <h2>Step through a hand right now</h2>
+  <h2>Replay any hand</h2>
   <p class="sub">My hand replayer is free and needs no signup. Paste a hand history from PokerStars,
      GGPoker, ACR, Ignition, or ClubGG, or manually create your own, and walk through it street by street.</p>
   <a class="shot" href="{HERO_HAND}" target="_blank" rel="noopener">
@@ -247,7 +241,6 @@ coaching = f"""
         <li>Private Discord study group</li>
         <li>Access to all past group coaching recordings</li>
         <li>One personalized database review when you join</li>
-        <li>Access to custom HUDs and pop-ups</li>
       </ul>
     </div>
     <div>
