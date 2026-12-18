@@ -121,23 +121,6 @@ home = f"""
   </div>
 </div>
 
-<div class="band"><div class="wrap">
-  <h2>Replay any hand</h2>
-  <p class="sub">My hand replayer is free and needs no signup. Paste a hand history from PokerStars,
-     GGPoker, ACR, Ignition, or ClubGG, or manually create your own, and walk through it street by street.</p>
-  <a class="shot" href="{REPLAY}" target="_blank" rel="noopener">
-    <img src="{asset("/assets/replayer-1200.jpg")}"
-         srcset="{asset("/assets/replayer-1200.jpg")} 1200w, {asset("/assets/replayer-2400.jpg")} 2400w"
-         sizes="(max-width: 900px) 92vw, 1120px"
-         width="1200" height="674"
-         alt="The Felt Experience hand replayer showing a turn bet labeled b75, or 75% of the pot" />
-  </a>
-  <div class="after">
-    <span>Shared links show a picture of the hand, so you can post spots anywhere.</span>
-    <a class="btn s" href="{REPLAY}" target="_blank" rel="noopener">Open the replayer &rarr;</a>
-  </div>
-</div></div>
-
 <div class="wrap pitch">
   <div class="grp-home">
     <div class="intro">
@@ -160,6 +143,23 @@ home = f"""
     </ul>
   </div>
 </div>
+
+<div class="band"><div class="wrap">
+  <h2>Replay any hand</h2>
+  <p class="sub">My hand replayer is free and needs no signup. Paste a hand history from PokerStars,
+     GGPoker, ACR, Ignition, or ClubGG, or manually create your own, and walk through it street by street.</p>
+  <a class="shot" href="{REPLAY}" target="_blank" rel="noopener">
+    <img src="{asset("/assets/replayer-1200.jpg")}"
+         srcset="{asset("/assets/replayer-1200.jpg")} 1200w, {asset("/assets/replayer-2400.jpg")} 2400w"
+         sizes="(max-width: 900px) 92vw, 1120px"
+         width="1200" height="674"
+         alt="The Felt Experience hand replayer showing a turn bet labeled b75, or 75% of the pot" />
+  </a>
+  <div class="after">
+    <span>Shared links show a picture of the hand, so you can post spots anywhere.</span>
+    <a class="btn s" href="{REPLAY}" target="_blank" rel="noopener">Open the replayer &rarr;</a>
+  </div>
+</div></div>
 
 <div class="wrap">
   {RULE}

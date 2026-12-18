@@ -81,7 +81,7 @@ ul.ticks li b{color:#fff;font-weight:600}
 .band .after span{color:var(--muted);font-size:15px}
 
 /* ---------- coaching group pitch (homepage) ---------- */
-.pitch{padding-top:66px;padding-bottom:10px}
+.pitch{padding-bottom:66px}
 .grp-home{border:1px solid rgba(167,220,165,.32);border-radius:13px;background:var(--panel);padding:40px 40px 38px;
   display:grid;grid-template-columns:1.15fr .85fr;column-gap:48px;row-gap:26px;
   grid-template-areas:'intro ticks' 'act ticks';align-items:center}
@@ -200,7 +200,7 @@ footer .foot-meta .c + .c{margin-top:6px}
   .wrap{padding:0 22px}
   .fork,.cards,.cols,.grp,.grp-home,.about,.vids{grid-template-columns:1fr}
   .quotes{columns:1}
-  .pitch{padding-top:44px}
+  .pitch{padding-bottom:46px}
   .grp-home{padding:28px 22px 26px;row-gap:24px;grid-template-areas:'intro' 'ticks' 'act'}
   .grp-home .join{gap:14px}
   .grp-home .join .btn{padding:14px 20px}
