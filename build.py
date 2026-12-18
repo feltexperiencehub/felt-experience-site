@@ -13,19 +13,15 @@ def asset(path):
 SITE  = "Felt Experience Poker"
 TG    = "https://t.me/feltexperience"
 YT    = "https://youtube.com/@feltexperiencepoker"
-YT_ALL = "https://www.youtube.com/@feltexperiencepoker/videos"
 APPLY = "https://apply.feltexperiencepoker.com"
 REPLAY= "https://replayer.feltexperiencepoker.com"
-# The hand in the homepage screenshot. Clicking the image opens it, rather
-# than dropping a first-time visitor on an empty paste box.
-HERO_HAND = REPLAY + "/?h=PZCxagQxDET_RfVgJNna2y3ThaQ6CGmMi5AN7MGRwN3_Q5AsFoEs3iB7PF3BYAi4mHcsEPQuoNefxx9BmEEv-_tOkIGuoM_b_f51-1WCiBYD0UCvJ6-EbSlqoOvxcbjWTq0RpNWyzh07ueU7TpeTLoR1Lc3xCEvsJsOEQIIxKnigM1qelqcTLReLFkRSUS9XZCoCja_5_dUrmeasqWvoG7ZkmnNNvXqMY4Cuz8uh3297fVJYnPHN8GYmbl2ha9ksVqSwjX8"
 STRIPE= "https://buy.stripe.com/9B68wQ2I35lq2YIgFW5kk01"      # $149/mo coaching group
 BUY2   = "https://buy.stripe.com/cNi00kbez9BGarablC5kk06"     # 2 sessions, $680
 BUY5   = "https://buy.stripe.com/9B614ogyT4hm1UE89q5kk07"     # Silver, $1,600
 BUY10  = "https://buy.stripe.com/7sYdRa6YjaFKczigFW5kk08"     # Gold, $3,000
 MAIL  = "feltexperiencepoker@gmail.com"
 
-NAV = [(YT_ALL,"Videos"),("coaching.html","Coaching"),("staking.html","Staking"),
+NAV = [(YT,"Videos"),("coaching.html","Coaching"),("staking.html","Staking"),
        ("clubs.html","Clubs"),("tools.html","Tools"),(REPLAY,"Replayer")]
 
 def url_for(page):
@@ -122,7 +118,7 @@ home = f"""
     {VIDEO_CARDS}
   </div>
   <div class="vids-after">
-    <a class="btn s" href="{YT_ALL}" target="_blank" rel="noopener">View all on YouTube</a>
+    <a class="btn s" href="{YT}" target="_blank" rel="noopener">View all on YouTube</a>
   </div>
 </div>
 
@@ -130,7 +126,7 @@ home = f"""
   <h2>Replay any hand</h2>
   <p class="sub">My hand replayer is free and needs no signup. Paste a hand history from PokerStars,
      GGPoker, ACR, Ignition, or ClubGG, or manually create your own, and walk through it street by street.</p>
-  <a class="shot" href="{HERO_HAND}" target="_blank" rel="noopener">
+  <a class="shot" href="{REPLAY}" target="_blank" rel="noopener">
     <img src="{asset("/assets/replayer-1200.jpg")}"
          srcset="{asset("/assets/replayer-1200.jpg")} 1200w, {asset("/assets/replayer-2400.jpg")} 2400w"
          sizes="(max-width: 900px) 92vw, 1120px"
