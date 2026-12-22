@@ -16,9 +16,9 @@ YT    = "https://youtube.com/@feltexperiencepoker"
 APPLY = "https://apply.feltexperiencepoker.com"
 REPLAY= "https://replayer.feltexperiencepoker.com"
 STRIPE= "https://buy.stripe.com/9B68wQ2I35lq2YIgFW5kk01"      # $149/mo coaching group
-BUY2   = "https://buy.stripe.com/cNi00kbez9BGarablC5kk06"     # 2 sessions, $680
-BUY5   = "https://buy.stripe.com/9B614ogyT4hm1UE89q5kk07"     # Silver, $1,600
-BUY10  = "https://buy.stripe.com/7sYdRa6YjaFKczigFW5kk08"     # Gold, $3,000
+BUY2   = "https://buy.stripe.com/14AcN66Yjg049n69du5kk0b"     # 2 sessions, $800
+BUY5   = "https://buy.stripe.com/00w7sM4Qb9BGfLu3Ta5kk0a"     # Silver, $1,875
+BUY10  = "https://buy.stripe.com/aFaaEYdmH15afLu0GY5kk09"     # Gold, $3,500
 MAIL  = "feltexperiencepoker@gmail.com"
 
 NAV = [(YT,"Videos"),("coaching.html","Coaching"),("staking.html","Staking"),
@@ -216,7 +216,7 @@ coaching = f"""
   <div class="path">
     <div class="who">Most direct</div>
     <h2>1-on-1 Coaching</h2>
-    <div class="price">$300 to $340 per session</div>
+    <div class="price">$350 to $400 per session</div>
     <p>Your database, your hands, your leaks. For serious 100NL&ndash;2kNL players who want the spots
        costing them money found and fixed rather than explained in general.</p>
     <a class="btn s" href="#one-on-one">See 1-on-1 details</a>
@@ -268,17 +268,17 @@ coaching = f"""
   <div class="cards">
     <div class="card">
       <div class="tier">2 Sessions</div><div class="count">Minimum booking</div>
-      <div class="money"><div class="price2">$680</div><div class="per">$340 per session</div></div>
+      <div class="money"><div class="price2">$800</div><div class="per">$400 per session</div></div>
       <a class="btn s" href="{BUY2}" target="_blank" rel="noopener">Book 2 Sessions</a>
     </div>
     <div class="card s">
       <div class="tier">Silver Package</div><div class="count">5 sessions</div>
-      <div class="money"><div class="price2">$1,600</div><div class="per">$320 per session</div></div>
+      <div class="money"><div class="price2">$1,875</div><div class="per">$375 per session</div></div>
       <a class="btn s" href="{BUY5}" target="_blank" rel="noopener">Book Silver Package</a>
     </div>
     <div class="card g">
       <div class="tier">Gold Package</div><div class="count">10 sessions</div>
-      <div class="money"><div class="price2">$3,000</div><div class="per">$300 per session</div>
+      <div class="money"><div class="price2">$3,500</div><div class="per">$350 per session</div>
         <div class="extra">Includes 6 months in my private Discord group with monthly live calls and
           ongoing hand discussions</div></div>
       <a class="btn s" href="{BUY10}" target="_blank" rel="noopener">Book Gold Package</a>
@@ -404,9 +404,9 @@ refunds = f"""
   {RULE}
   <h2>1-on-1 coaching packages</h2>
   <p class="sub">Unused sessions are refundable within 60 days of purchase. Completed sessions are
-     charged at the single-session rate of $340, and the balance is returned.</p>
+     charged at the single-session rate of $400, and the balance is returned.</p>
   <p class="sub">For example: if you buy the Gold Package and decide after three sessions that it
-     isn't working for you, those three are charged at $340 each and the remaining $1,980
+     isn't working for you, those three are charged at $400 each and the remaining $2,300
      is refunded.</p>
   <p class="sub">Sessions are valid for 12 months from the date of purchase.</p>
 
